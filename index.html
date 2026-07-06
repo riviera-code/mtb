@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Val Nervia Bike Land ASD - MTB Rocchetta Nervina</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Config for custom theme colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        accent: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .gradient-overlay {
+            background: linear-gradient(to bottom, rgba(5, 46, 22, 0.3) 0%, rgba(5, 46, 22, 0.95) 100%);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed w-full z-50 bg-brand-950/90 backdrop-blur-md border-b border-brand-900 transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Brand Name -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-accent-600 text-white p-2.5 rounded-xl shadow-lg">
+                        <i data-lucide="bike" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-black tracking-wider text-white block leading-none">VAL NERVIA</span>
+                        <span class="text-xs font-semibold tracking-widest text-accent-500 block">BIKE LAND ASD</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-200">
+                    <a href="#servizi" class="hover:text-accent-500 transition-colors">I Nostri Servizi</a>
+                    <a href="#tours" class="hover:text-accent-500 transition-colors">Tour Guidati</a>
+                    <a href="#scuola" class="hover:text-accent-500 transition-colors">Scuola MTB</a>
+                    <a href="#noleggio" class="hover:text-accent-500 transition-colors">Noleggio</a>
+                    <a href="#contatti" class="hover:text-accent-500 transition-colors">Contatti</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#prenota" class="bg-accent-600 hover:bg-accent-700 text-white px-5 py-2.5 rounded-xl font-bold tracking-wide transition-all duration-300 shadow-md hover:shadow-accent-500/20 text-sm inline-flex items-center gap-2">
+                        <i data-lucide="calendar-range" class="w-4 h-4"></i>
+                        Prenota Ora
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-accent-500 focus:outline-none p-2" aria-label="Apri menu">
+                        <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-950 border-t border-brand-900 px-4 pt-4 pb-6 space-y-3 transition-all duration-300">
+            <a href="#servizi" class="block py-2.5 px-4 rounded-lg text-stone-200 hover:bg-brand-900 hover:text-white transition-colors">I Nostri Servizi</a>
+            <a href="#tours" class="block py-2.5 px-4 rounded-lg text-stone-200 hover:bg-brand-900 hover:text-white transition-colors">Tour Guidati</a>
+            <a href="#scuola" class="block py-2.5 px-4 rounded-lg text-stone-200 hover:bg-brand-900 hover:text-white transition-colors">Scuola MTB</a>
+            <a href="#noleggio" class="block py-2.5 px-4 rounded-lg text-stone-200 hover:bg-brand-900 hover:text-white transition-colors">Noleggio</a>
+            <a href="#contatti" class="block py-2.5 px-4 rounded-lg text-stone-200 hover:bg-brand-900 hover:text-white transition-colors">Contatti</a>
+            <div class="pt-4 border-t border-brand-900">
+                <a href="#prenota" class="w-full text-center bg-accent-600 hover:bg-accent-700 text-white block py-3 rounded-xl font-bold transition-all">
+                    Prenota Ora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-brand-950">
+        <!-- Hero Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544192240-4a34feb0104c?q=80&w=1920&auto=format&fit=crop" 
+                 alt="Mtb ride in Val Nervia mountain trail" 
+                 class="w-full h-full object-cover opacity-40 transform scale-105 animate-pulse-slow"
+                 onerror="this.src='https://images.unsplash.com/photo-1486496146582-9ffcd0b2b2b7?q=80&w=1920&auto=format&fit=crop'">
+            <div class="absolute inset-0 gradient-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center md:text-left">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-8 space-y-6">
+                    <span class="inline-flex items-center gap-2 bg-accent-600/20 border border-accent-500/30 text-accent-500 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Partenza da Rocchetta Nervina (Imperia)
+                    </span>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-none">
+                        Esplora la selvaggia <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-500 to-green-400">Val Nervia</span> su due ruote
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-stone-300 max-w-2xl leading-relaxed">
+                        L'Associazione Sportiva Dilettantistica dedicata alla Mountain Bike tra i borghi medievali e le vette maestose della Liguria di Ponente. Tour guidati, scuola certificata e noleggio top di gamma.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center gap-4 pt-4 justify-center md:justify-start">
+                        <a href="#prenota" class="w-full sm:w-auto bg-accent-600 hover:bg-accent-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-accent-600/30 transition-all text-center inline-flex items-center justify-center gap-3">
+                            Prenota un'esperienza <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#tours" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-8 py-4 rounded-xl transition-all text-center inline-flex items-center justify-center gap-2 backdrop-blur-sm">
+                            Vedi i Tour di Gruppo
+                        </a>
+                    </div>
+
+                    <!-- Quick Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-10 border-t border-brand-900/60 max-w-md mx-auto md:mx-0">
+                        <div class="text-center md:text-left">
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-white">120k+</span>
+                            <span class="text-xs text-stone-400 tracking-wider">Sentieri mappati</span>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-white">5</span>
+                            <span class="text-xs text-stone-400 tracking-wider">Guide Certificate</span>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-white">50+</span>
+                            <span class="text-xs text-stone-400 tracking-wider">Flotta E-Bike</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Badge/Promo Card right side -->
+                <div class="lg:col-span-4 hidden lg:block bg-brand-900/40 border border-brand-800/80 p-6 rounded-2xl backdrop-blur-md">
+                    <h3 class="text-white font-black text-lg mb-3">Oggi in Val Nervia</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-brand-800 p-2 rounded-lg text-emerald-400 mt-1">
+                                <i data-lucide="cloud-sun" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-stone-400 block font-medium">Meteo & Sentieri</span>
+                                <p class="text-sm text-stone-200 font-bold">Ottime condizioni, sentieri asciutti.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="bg-brand-800 p-2 rounded-lg text-accent-500 mt-1">
+                                <i data-lucide="calendar" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-stone-400 block font-medium">Prossimo Evento</span>
+                                <p class="text-sm text-stone-200 font-bold">Rocchetta-Monte Toraggio (Domenica)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-brand-950/60 rounded-xl border border-brand-800/40 text-center">
+                        <p class="text-xs text-stone-300">Sei un neofita? Scopri la nostra <strong>Scuola MTB</strong> attiva ogni weekend.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ASD CONI BADGE SECTION -->
+    <div class="bg-brand-950 py-4 border-y border-brand-900">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-xs tracking-wider text-stone-400 font-mono uppercase">
+                Associazione Sportiva Dilettantistica affiliata CONI / Registro Nazionale delle Attività Sportive Dilettantistiche n. 283109
+            </p>
+        </div>
+    </div>
+
+    <!-- SERVICES OVERVIEW SECTION -->
+    <section id="servizi" class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-accent-600 bg-accent-100 px-3 py-1 rounded-full">Il nostro Mondo</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">Cosa facciamo in Val Nervia</h2>
+                <p class="text-lg text-stone-600">Offriamo un servizio a 360 gradi per gli amanti delle due ruote, dai corsi di avviamento per i più piccoli fino alle risalite enduro estreme.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1: Tours -->
+                <div class="bg-white rounded-3xl p-8 border border-stone-200/60 shadow-xl shadow-stone-200/30 hover:border-brand-500/30 hover:shadow-brand-500/5 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="bg-brand-100 text-brand-800 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                            <i data-lucide="compass" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-stone-900 mb-3">Tour Guidati</h3>
+                        <p class="text-stone-600 leading-relaxed mb-6">
+                            Esplora l'entroterra di Rocchetta Nervina, Dolceacqua e Buggio accompagnato da Guide Nazionali di Mountain Bike. Adatto a ogni livello, dai panorami sul mare ai Single Track alpini.
+                        </p>
+                        <ul class="space-y-2 mb-8">
+                            <li class="flex items-center gap-2 text-stone-700 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i> Guide FCI certificate</li>
+                            <li class="flex items-center gap-2 text-stone-700 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i> Opzione e-bike e muscolare</li>
+                            <li class="flex items-center gap-2 text-stone-700 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i> Aperitivo ligure incluso</li>
+                        </ul>
+                    </div>
+                    <a href="#tours" class="text-brand-800 font-bold hover:text-accent-600 inline-flex items-center gap-2 group/btn">
+                        Scopri i nostri tour 
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2: School -->
+                <div class="bg-white rounded-3xl p-8 border border-stone-200/60 shadow-xl shadow-stone-200/30 hover:border-brand-500/30 hover:shadow-brand-500/5 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="bg-brand-100 text-brand-800 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                            <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-stone-900 mb-3">Scuola MTB</h3>
+                        <p class="text-stone-600 leading-relaxed mb-6">
+                            Corsi per bambini, ragazzi e adulti. Dalla tecnica di guida base (curva, frenata, equilibrio) fino alle lezioni avanzate di gravity, salto ed enduro in totale sicurezza.
+                        </p>
+                        <ul class="space-y-2 mb-8">
+                            <li class="flex items-center gap-2 text-stone-700 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i> Maestri Nazionali qualificati</li>
+                            <li class="flex items-center gap-2 text-stone-700 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i> Campo scuola a Rocchetta</li>
+                            <li class="flex items-center gap-2 text-stone-700 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i> Corsi individuali e di gruppo</li>
+                        </ul>
+                    </div>
+                    <a href="#scuola" class="text-brand-800 font-bold hover:text-accent-600 inline-flex items-center gap-2 group/btn">
+                        Esplora i Corsi 
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3: Rental -->
+                <div class="bg-white rounded-3xl p-8 border border-stone-200/60 shadow-xl shadow-stone-200/30 hover:border-brand-500/30 hover:shadow-brand-500/5 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="bg-brand-100 text-brand-800 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                            <i data-lucide="key-round" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-stone-900 mb-3">Noleggio Professionale</h3>
+                        <p class="text-stone-600 leading-relaxed mb-6">
+                            Biciclette top di gamma sempre manutenute e pronte per affrontare le asperità della valle. E-bike full-suspension per fare fatica zero e godersi solo la discesa.
+                        </p>
+                        <ul class="space-y-2 mb-8">
+                            <li class="flex items-center gap-2 text-stone-700 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i> E-Bike Bosch/Shimano di ultima gen</li>
+                            <li class="flex items-center gap-2 text-stone-700 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i> Casco e protezioni inclusi</li>
+                            <li class="flex items-center gap-2 text-stone-700 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-500"></i> Assistenza tecnica rapida</li>
+                        </ul>
+                    </div>
+                    <a href="#noleggio" class="text-brand-800 font-bold hover:text-accent-600 inline-flex items-center gap-2 group/btn">
+                        Configura noleggio 
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VAL NERVIA FEATURED TRAIL / TOUR MAP SECTION -->
+    <section id="tours" class="py-24 bg-stone-900 text-white relative overflow-hidden">
+        <!-- Abstract green lights -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-brand-500/10 blur-3xl"></div>
+        <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-accent-500/10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-4">
+                <div class="space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-500">I Nostri Tracciati</span>
+                    <h2 class="text-3xl sm:text-5xl font-black tracking-tight">I Tour più gettonati</h2>
+                    <p class="text-stone-400 max-w-xl text-lg">Selezionati dalle nostre guide locali per offrirti l'essenza della Val Nervia, tra boschi millenari, fiumi cristallini e single-track impegnativi.</p>
+                </div>
+                <!-- Tour filter buttons -->
+                <div class="flex flex-wrap gap-2 text-sm">
+                    <button class="tour-filter-btn px-4 py-2 rounded-xl bg-accent-600 text-white font-bold transition-all" data-filter="all">Tutti i livelli</button>
+                    <button class="tour-filter-btn px-4 py-2 rounded-xl bg-stone-800 text-stone-300 hover:bg-stone-700 font-bold transition-all" data-filter="facile">Facili</button>
+                    <button class="tour-filter-btn px-4 py-2 rounded-xl bg-stone-800 text-stone-300 hover:bg-stone-700 font-bold transition-all" data-filter="medio">Intermedi</button>
+                    <button class="tour-filter-btn px-4 py-2 rounded-xl bg-stone-800 text-stone-300 hover:bg-stone-700 font-bold transition-all" data-filter="difficile">Esperti</button>
+                </div>
+            </div>
+
+            <!-- Tours Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="tours-grid">
+                
+                <!-- Tour 1 -->
+                <div class="tour-card bg-stone-950 rounded-2xl border border-stone-800 overflow-hidden shadow-2xl transition-all hover:-translate-y-1 hover:border-brand-500/40" data-difficulty="facile">
+                    <div class="h-56 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=800&auto=format&fit=crop" 
+                             alt="Sentiero dei Ponti Rocchetta" 
+                             class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500"
+                             onerror="this.src='https://images.unsplash.com/photo-1486496146582-9ffcd0b2b2b7?q=80&w=800&auto=format&fit=crop'">
+                        <span class="absolute top-4 left-4 bg-emerald-500 text-black text-xs font-black uppercase px-3 py-1 rounded-full">Facile</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <h3 class="text-xl font-bold">Tour dei Laghetti & Ponti Medievali</h3>
+                        <p class="text-stone-400 text-sm line-clamp-2">Una pedalata rilassante partendo da Rocchetta Nervina, passando vicino ai laghetti d'acqua cristallina per arrivare al borgo medievale di Dolceacqua.</p>
+                        
+                        <div class="grid grid-cols-3 gap-2 py-3 border-y border-stone-800 text-center text-xs text-stone-300">
+                            <div>
+                                <span class="block text-stone-400 text-[10px] uppercase font-mono">Distanza</span>
+                                <span class="font-bold">18 KM</span>
+                            </div>
+                            <div>
+                                <span class="block text-stone-400 text-[10px] uppercase font-mono">Dislivello</span>
+                                <span class="font-bold">+350m</span>
+                            </div>
+                            <div>
+                                <span class="block text-stone-400 text-[10px] uppercase font-mono">Durata</span>
+                                <span class="font-bold">2.5h</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <span class="text-accent-500 font-bold text-lg">€ 45 <span class="text-xs text-stone-400">/ pers</span></span>
+                            <a href="#prenota" class="bg-brand-800 hover:bg-brand-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition-all inline-flex items-center gap-1">
+                                Dettagli <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 2 -->
+                <div class="tour-card bg-stone-950 rounded-2xl border border-stone-800 overflow-hidden shadow-2xl transition-all hover:-translate-y-1 hover:border-brand-500/40" data-difficulty="medio">
+                    <div class="h-56 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544192240-4a34feb0104c?q=80&w=800&auto=format&fit=crop" 
+                             alt="Anello di Monte Toraggio" 
+                             class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500"
+                             onerror="this.src='https://images.unsplash.com/photo-1486496146582-9ffcd0b2b2b7?q=80&w=800&auto=format&fit=crop'">
+                        <span class="absolute top-4 left-4 bg-amber-500 text-black text-xs font-black uppercase px-3 py-1 rounded-full">Medio</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <h3 class="text-xl font-bold">Sentiero degli Alpini & Toraggio</h3>
+                        <p class="text-stone-400 text-sm line-clamp-2">Per chi ama la montagna vera. Salita panoramica verso i piedi del Monte Toraggio lungo la mitica ex-strada militare, con panorami pazzeschi sulle Alpi Marittime.</p>
+                        
+                        <div class="grid grid-cols-3 gap-2 py-3 border-y border-stone-800 text-center text-xs text-stone-300">
+                            <div>
+                                <span class="block text-stone-400 text-[10px] uppercase font-mono">Distanza</span>
+                                <span class="font-bold">32 KM</span>
+                            </div>
+                            <div>
+                                <span class="block text-stone-400 text-[10px] uppercase font-mono">Dislivello</span>
+                                <span class="font-bold">+950m</span>
+                            </div>
+                            <div>
+                                <span class="block text-stone-400 text-[10px] uppercase font-mono">Durata</span>
+                                <span class="font-bold">4.5h</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <span class="text-accent-500 font-bold text-lg">€ 65 <span class="text-xs text-stone-400">/ pers</span></span>
+                            <a href="#prenota" class="bg-brand-800 hover:bg-brand-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition-all inline-flex items-center gap-1">
+                                Dettagli <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 3 -->
+                <div class="tour-card bg-stone-950 rounded-2xl border border-stone-800 overflow-hidden shadow-2xl transition-all hover:-translate-y-1 hover:border-brand-500/40" data-difficulty="difficile">
+                    <div class="h-56 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=800&auto=format&fit=crop" 
+                             alt="Carruggi e Enduro" 
+                             class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500"
+                             onerror="this.src='https://images.unsplash.com/photo-1486496146582-9ffcd0b2b2b7?q=80&w=800&auto=format&fit=crop'">
+                        <span class="absolute top-4 left-4 bg-red-600 text-white text-xs font-black uppercase px-3 py-1 rounded-full">Difficile</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <h3 class="text-xl font-bold">Enduro dei Carruggi Liguri</h3>
+                        <p class="text-stone-400 text-sm line-clamp-2">Risalite meccanizzate in shuttle o pedalata tosta e discese incredibilmente tecniche tra passaggi rocciosi ed i caratteristici viottoli in pietra (carruggi).</p>
+                        
+                        <div class="grid grid-cols-3 gap-2 py-3 border-y border-stone-800 text-center text-xs text-stone-300">
+                            <div>
+                                <span class="block text-stone-400 text-[10px] uppercase font-mono">Distanza</span>
+                                <span class="font-bold">25 KM</span>
+                            </div>
+                            <div>
+                                <span class="block text-stone-400 text-[10px] uppercase font-mono">Dislivello</span>
+                                <span class="font-bold">+1200m</span>
+                            </div>
+                            <div>
+                                <span class="block text-stone-400 text-[10px] uppercase font-mono">Durata</span>
+                                <span class="font-bold">4h</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <span class="text-accent-500 font-bold text-lg">€ 75 <span class="text-xs text-stone-400">/ pers</span></span>
+                            <a href="#prenota" class="bg-brand-800 hover:bg-brand-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition-all inline-flex items-center gap-1">
+                                Dettagli <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SCHOOL INFO SECTION (SCUOLA MTB) -->
+    <section id="scuola" class="py-24 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <!-- Left: images -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl z-10 border border-white">
+                        <img src="https://images.unsplash.com/photo-1544192240-4a34feb0104c?q=80&w=800&auto=format&fit=crop" 
+                             alt="Mtb school kids and adults" 
+                             class="w-full h-[450px] object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1486496146582-9ffcd0b2b2b7?q=80&w=800&auto=format&fit=crop'">
+                    </div>
+                    <!-- Small absolute badge card -->
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl border border-stone-200 z-20 max-w-xs hidden sm:block">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-accent-100 text-accent-600 p-3 rounded-xl">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900">Sicurezza al 100%</h4>
+                                <p class="text-xs text-stone-500">Casco, protezioni e istruttori federali sempre presenti.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Copy and values -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-800 bg-brand-100 px-3 py-1 rounded-full">Scuola MTB Rocchetta</span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-stone-950 leading-tight">Impara la tecnica di guida per divertirti senza paura</h2>
+                    <p class="text-stone-600 text-lg">
+                        La nostra scuola offre percorsi didattici dedicati a tutti i livelli. Attraverso esercizi nel nostro campo scuola attrezzato a Rocchetta Nervina e uscite pratiche sui sentieri della Val Nervia, acquisirai le competenze necessarie per dominare ogni terreno.
+                    </p>
+
+                    <!-- Features checklist grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-brand-500/10 text-brand-800 p-1.5 rounded-lg mt-0.5">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900">Corsi Junior (6-14 anni)</h4>
+                                <p class="text-xs text-stone-500">Educazione alla bicicletta, rispetto dell'ambiente e tanto gioco.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="bg-brand-500/10 text-brand-800 p-1.5 rounded-lg mt-0.5">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900">Corsi Adulti Base</h4>
+                                <p class="text-xs text-stone-500">Per eliminare le paure nei passaggi ripidi ed accrescere il controllo.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="bg-brand-500/10 text-brand-800 p-1.5 rounded-lg mt-0.5">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900">Stage di Enduro / Gravity</h4>
+                                <p class="text-xs text-stone-500">Tecniche di salto, gestione di radici, rock garden e curve strette.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="bg-brand-500/10 text-brand-800 p-1.5 rounded-lg mt-0.5">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900">Campi Estivi (Summer Camp)</h4>
+                                <p class="text-xs text-stone-500">Giornate intere all'aria aperta tra sport, laghetti e amicizia.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                        <a href="#prenota" class="bg-brand-800 hover:bg-brand-900 text-white font-bold px-6 py-3.5 rounded-xl transition-all inline-flex items-center justify-center gap-2">
+                            Iscriviti a una lezione di prova <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contatti" class="border border-stone-300 text-stone-700 hover:bg-white font-bold px-6 py-3.5 rounded-xl transition-all text-center">
+                            Parla con un Maestro
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE BIKE RENTAL SELECTOR & CALCULATOR -->
+    <section id="noleggio" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+                
+                <!-- Left: Calculator Info & Options -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-600 bg-accent-100 px-3 py-1 rounded-full">Preventivatore Rapido</span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-stone-950 leading-tight">Scegli la tua compagna d'avventura</h2>
+                    <p class="text-stone-600">
+                        Disponiamo di una flotta di mountain bike di ultimissima generazione, regolarmente controllate e regolate in base al tuo peso prima della partenza a Rocchetta Nervina. Calcola subito il prezzo del tuo noleggio.
+                    </p>
+
+                    <!-- Interactive Selector UI -->
+                    <div class="space-y-4 pt-4">
+                        <h4 class="font-bold text-stone-950 text-sm tracking-wider uppercase">1. Seleziona la Bicicletta:</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Bike 1 -->
+                            <div class="bike-select-card border-2 border-brand-500 bg-brand-50/20 p-4 rounded-2xl cursor-pointer transition-all hover:border-brand-500 flex flex-col justify-between" data-bike-type="ebike-full" data-price-day="50">
+                                <div>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="bg-brand-800 text-white text-[10px] font-black px-2 py-0.5 rounded-full">POPOLARE</span>
+                                        <span class="text-brand-800"><i data-lucide="zap" class="w-4 h-4"></i></span>
+                                    </div>
+                                    <h4 class="font-bold text-stone-950">E-Bike Full Suspension</h4>
+                                    <p class="text-xs text-stone-500 mt-1">Sospensioni anteriori e posteriori. Batteria 750Wh.</p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-stone-200/60 flex justify-between items-end">
+                                    <span class="text-xs text-stone-400">Prezzo al giorno</span>
+                                    <span class="font-black text-stone-900">€50</span>
+                                </div>
+                            </div>
+
+                            <!-- Bike 2 -->
+                            <div class="bike-select-card border border-stone-200 p-4 rounded-2xl cursor-pointer transition-all hover:border-brand-500 flex flex-col justify-between" data-bike-type="ebike-front" data-price-day="40">
+                                <div>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">E-BIKE</span>
+                                        <span class="text-emerald-600"><i data-lucide="zap" class="w-4 h-4"></i></span>
+                                    </div>
+                                    <h4 class="font-bold text-stone-950">E-Bike Front</h4>
+                                    <p class="text-xs text-stone-500 mt-1">Sospensione anteriore. Ideale per strade sterrate e ponti.</p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-stone-200/60 flex justify-between items-end">
+                                    <span class="text-xs text-stone-400">Prezzo al giorno</span>
+                                    <span class="font-black text-stone-900">€40</span>
+                                </div>
+                            </div>
+
+                            <!-- Bike 3 -->
+                            <div class="bike-select-card border border-stone-200 p-4 rounded-2xl cursor-pointer transition-all hover:border-brand-500 flex flex-col justify-between" data-bike-type="muscolare-enduro" data-price-day="35">
+                                <div>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="bg-stone-200 text-stone-800 text-[10px] font-bold px-2 py-0.5 rounded-full">TRADIZIONALE</span>
+                                        <span class="text-stone-600"><i data-lucide="dumbbell" class="w-4 h-4"></i></span>
+                                    </div>
+                                    <h4 class="font-bold text-stone-950">Muscolare Enduro</h4>
+                                    <p class="text-xs text-stone-500 mt-1">Nessun motore. Per amanti della fatica pura e performance.</p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-stone-200/60 flex justify-between items-end">
+                                    <span class="text-xs text-stone-400">Prezzo al giorno</span>
+                                    <span class="font-black text-stone-900">€35</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extra inclusions info -->
+                    <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200/60 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-brand-100 text-brand-800 p-2.5 rounded-xl">
+                                <i data-lucide="backpack" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-xs text-stone-600 font-medium">
+                                <strong>Compresi nel prezzo:</strong> Casco protettivo certificato, lucchetto, kit riparazione foratura e mappa cartacea dei sentieri della Val Nervia.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Calculation Card -->
+                <div class="lg:col-span-5 bg-stone-900 text-white rounded-3xl p-8 shadow-2xl relative border border-stone-800">
+                    <h3 class="text-xl font-bold mb-6">Il tuo Preventivo</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Number of Bikes -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-stone-400 uppercase tracking-wider">Numero di Biciclette</label>
+                            <div class="flex items-center justify-between bg-stone-950 border border-stone-800 p-2 rounded-xl">
+                                <button class="p-2 text-stone-400 hover:text-white transition-colors" onclick="adjustBikes(-1)">
+                                    <i data-lucide="minus" class="w-4 h-4"></i>
+                                </button>
+                                <span class="font-bold text-lg" id="calc-bike-count">1</span>
+                                <button class="p-2 text-stone-400 hover:text-white transition-colors" onclick="adjustBikes(1)">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Days Selector -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-stone-400 uppercase tracking-wider">Durata Noleggio</label>
+                            <div class="flex items-center justify-between bg-stone-950 border border-stone-800 p-2 rounded-xl">
+                                <button class="p-2 text-stone-400 hover:text-white transition-colors" onclick="adjustDays(-1)">
+                                    <i data-lucide="minus" class="w-4 h-4"></i>
+                                </button>
+                                <span class="font-bold text-lg" id="calc-day-count">1 Giorno</span>
+                                <button class="p-2 text-stone-400 hover:text-white transition-colors" onclick="adjustDays(1)">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Guide Toggle Option -->
+                        <div class="flex items-center justify-between py-4 border-t border-stone-800">
+                            <div>
+                                <span class="block font-bold text-sm">Aggiungi Guida ASD</span>
+                                <span class="text-xs text-stone-400">Consigliato se non conosci i tracciati</span>
+                            </div>
+                            <button id="calc-guide-toggle" class="w-12 h-6 rounded-full bg-stone-800 relative transition-colors focus:outline-none" onclick="toggleGuide()">
+                                <span class="absolute top-1 left-1 bg-stone-400 w-4 h-4 rounded-full transition-transform" id="calc-guide-toggle-dot"></span>
+                            </button>
+                        </div>
+
+                        <!-- Price Breakdown -->
+                        <div class="space-y-2 pt-4 border-t border-stone-800 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-stone-400">Noleggio Base</span>
+                                <span id="breakdown-rent">€50</span>
+                            </div>
+                            <div class="flex justify-between" id="breakdown-guide-row" style="display: none;">
+                                <span class="text-stone-400">Servizio Guida (Giornaliero)</span>
+                                <span>€100</span>
+                            </div>
+                            <div class="flex justify-between" id="breakdown-discount-row" style="display: none;">
+                                <span class="text-emerald-400">Sconto Associazione (3+ giorni)</span>
+                                <span class="text-emerald-400" id="breakdown-discount">-€10</span>
+                            </div>
+                            <div class="flex justify-between text-lg font-black pt-4 border-t border-stone-800">
+                                <span>Totale Stimato</span>
+                                <span class="text-accent-500" id="calc-total-price">€50</span>
+                            </div>
+                        </div>
+
+                        <!-- Booking action button -->
+                        <button class="w-full bg-accent-600 hover:bg-accent-700 text-white font-bold py-4 rounded-xl text-center shadow-lg shadow-accent-600/20 transition-all inline-flex items-center justify-center gap-2" onclick="fillRentalInquiry()">
+                            <i data-lucide="check-square" class="w-5 h-5"></i> Prenota questa Configurazione
+                        </button>
+                        <p class="text-[10px] text-center text-stone-500 leading-normal">
+                            *Il preventivo stimato include le agevolazioni per i soci ASD. La tessera associativa annuale ha un costo di €15 comprensivo di assicurazione RC infortuni.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="py-24 bg-stone-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-accent-500">Recensioni & Community</span>
+                <h2 class="text-3xl sm:text-5xl font-black tracking-tight">Chi ha già pedalato con noi</h2>
+                <p class="text-stone-400">Ecco le opinioni di chi ha scoperto la Val Nervia in nostra compagnia, tra laghetti, mulattiere e adrenalina.</p>
+            </div>
+
+            <!-- Testimonial Slider / Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-stone-950 p-8 rounded-3xl border border-stone-800 flex flex-col justify-between">
+                    <div>
+                        <!-- Rating -->
+                        <div class="flex text-amber-500 gap-1 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm leading-relaxed mb-6">
+                            "Ho noleggiato una e-bike full suspension per andare sul Monte Toraggio. Bici impeccabile, setup perfetto e consigli utilissimi da parte di Matteo sulle condizioni dei sentieri. Rocchetta Nervina è il punto di partenza perfetto per girare!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-stone-900">
+                        <div class="w-10 h-10 rounded-full bg-accent-600 flex items-center justify-center font-bold text-sm">
+                            FR
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white">Francesco Rossi</h4>
+                            <span class="text-[10px] text-stone-500 block">Socio ASD da Sanremo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-stone-950 p-8 rounded-3xl border border-stone-800 flex flex-col justify-between">
+                    <div>
+                        <!-- Rating -->
+                        <div class="flex text-amber-500 gap-1 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm leading-relaxed mb-6">
+                            "Mio figlio frequenta il corso della Scuola MTB il sabato mattina ed è entusiasta. Gli istruttori sono bravissimi e molto attenti alla sicurezza. Consigliatissimo per chi vuole far fare sport all'aria aperta ai bambini."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-stone-900">
+                        <div class="w-10 h-10 rounded-full bg-brand-800 flex items-center justify-center font-bold text-sm">
+                            EB
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white">Elena Bianchi</h4>
+                            <span class="text-[10px] text-stone-500 block">Mamma di un allievo junior</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-stone-950 p-8 rounded-3xl border border-stone-800 flex flex-col justify-between">
+                    <div>
+                        <!-- Rating -->
+                        <div class="flex text-amber-500 gap-1 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm leading-relaxed mb-6">
+                            "Abbiamo organizzato un tour di gruppo con la guida (Luca) per una giornata di addio al celibato. Giro dei laghetti e poi aperitivo a base di sardenaira e Rossese di Dolceacqua a Rocchetta. Giornata fantastica ed epica!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-stone-900">
+                        <div class="w-10 h-10 rounded-full bg-yellow-600 flex items-center justify-center font-bold text-sm">
+                            GV
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white">Giuseppe Verdi</h4>
+                            <span class="text-[10px] text-stone-500 block">Turista da Torino</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INQUIRY & BOOKING FORM SECTION -->
+    <section id="prenota" class="py-24 bg-stone-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 border border-stone-200/80 shadow-2xl space-y-8">
+                
+                <!-- Section title inside form card -->
+                <div class="text-center space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-800 bg-brand-100 px-3 py-1 rounded-full">Prenotazioni & Info</span>
+                    <h2 class="text-3xl font-black text-stone-950">Inizia la tua Avventura</h2>
+                    <p class="text-stone-500 text-sm">Compila il modulo per prenotare un noleggio, un tour guidato, una lezione o semplicemente per chiederci informazioni.</p>
+                </div>
+
+                <!-- Contact / Booking form -->
+                <form id="booking-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div class="space-y-1">
+                            <label for="name" class="block text-xs font-bold text-stone-700 uppercase tracking-wider">Nome e Cognome *</label>
+                            <input type="text" id="name" required class="w-full bg-stone-50 border border-stone-200 focus:border-brand-500 focus:bg-white rounded-xl px-4 py-3 text-stone-900 text-sm outline-none transition-all" placeholder="Esempio: Mario Rossi">
+                        </div>
+                        <!-- Email -->
+                        <div class="space-y-1">
+                            <label for="email" class="block text-xs font-bold text-stone-700 uppercase tracking-wider">Indirizzo Email *</label>
+                            <input type="email" id="email" required class="w-full bg-stone-50 border border-stone-200 focus:border-brand-500 focus:bg-white rounded-xl px-4 py-3 text-stone-900 text-sm outline-none transition-all" placeholder="Esempio: mario@email.it">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Phone -->
+                        <div class="space-y-1">
+                            <label for="phone" class="block text-xs font-bold text-stone-700 uppercase tracking-wider">Telefono / WhatsApp *</label>
+                            <input type="tel" id="phone" required class="w-full bg-stone-50 border border-stone-200 focus:border-brand-500 focus:bg-white rounded-xl px-4 py-3 text-stone-900 text-sm outline-none transition-all" placeholder="Esempio: +39 345 1234567">
+                        </div>
+                        <!-- Service Interest -->
+                        <div class="space-y-1">
+                            <label for="interest" class="block text-xs font-bold text-stone-700 uppercase tracking-wider">Cosa ti interessa? *</label>
+                            <select id="interest" required class="w-full bg-stone-50 border border-stone-200 focus:border-brand-500 focus:bg-white rounded-xl px-4 py-3 text-stone-900 text-sm outline-none transition-all">
+                                <option value="" disabled selected>Seleziona un'opzione...</option>
+                                <option value="tour">Tour Guidato della Val Nervia</option>
+                                <option value="scuola">Corsi o Lezioni di Scuola MTB</option>
+                                <option value="noleggio">Noleggio Mtb / E-Bike</option>
+                                <option value="altro">Informazioni Generali / Altro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Date picker -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-1">
+                            <label for="date" class="block text-xs font-bold text-stone-700 uppercase tracking-wider">Data Preferita</label>
+                            <input type="date" id="date" class="w-full bg-stone-50 border border-stone-200 focus:border-brand-500 focus:bg-white rounded-xl px-4 py-3 text-stone-900 text-sm outline-none transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label for="experience-level" class="block text-xs font-bold text-stone-700 uppercase tracking-wider">Livello di Esperienza in MTB</label>
+                            <select id="experience-level" class="w-full bg-stone-50 border border-stone-200 focus:border-brand-500 focus:bg-white rounded-xl px-4 py-3 text-stone-900 text-sm outline-none transition-all">
+                                <option value="principiante">Principiante (Mai andato in sentiero)</option>
+                                <option value="intermedio">Intermedio (Strade sterrate, controllo base)</option>
+                                <option value="esperto">Esperto (Affronto salite ripide e sentieri scoscesi)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Special Details / Message -->
+                    <div class="space-y-1">
+                        <label for="message" class="block text-xs font-bold text-stone-700 uppercase tracking-wider">Note o Dettagli del Noleggio/Richiesta</label>
+                        <textarea id="message" rows="4" class="w-full bg-stone-50 border border-stone-200 focus:border-brand-500 focus:bg-white rounded-xl px-4 py-3 text-stone-900 text-sm outline-none transition-all placeholder-stone-400" placeholder="Inserisci qui le altezze per le bici a noleggio, esigenze particolari, o dettagli sul tipo di tour che vorresti fare..."></textarea>
+                    </div>
+
+                    <!-- GDPR and ASD Disclaimer -->
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" id="privacy" required class="mt-1 accent-brand-500">
+                        <label for="privacy" class="text-xs text-stone-500 leading-normal">
+                            Acconsento al trattamento dei dati personali per la gestione della presente richiesta ai sensi del GDPR 679/2016 e dichiaro di essere a conoscenza delle condizioni di adesione all'ASD Val Nervia Bike Land.
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-accent-600 hover:bg-accent-700 text-white font-bold py-4 rounded-xl text-center shadow-lg shadow-accent-600/20 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-5 h-5"></i> Invia la Richiesta alla Segreteria
+                    </button>
+                </form>
+
+                <!-- Feedback Message Container (custom alert fallback) -->
+                <div id="form-feedback" class="hidden p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-center space-y-3">
+                    <div class="w-12 h-12 bg-emerald-500 text-white rounded-full flex items-center justify-center mx-auto">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-lg">Richiesta Ricevuta con Successo!</h4>
+                    <p class="text-sm text-emerald-800">Grazie per averci contattato. Un responsabile dell'ASD ti risponderà su WhatsApp o email entro le prossime 2 ore lavorative per confermare i dettagli.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQS & USEFUL LOCAL TIPS -->
+    <section class="py-24 bg-stone-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-800">Domande Frequenti</span>
+                <h2 class="text-3xl font-bold text-stone-950">Tutto quello che c'è da sapere</h2>
+                <p class="text-stone-600">Le risposte veloci alle domande più comuni per prepararti al meglio alla tua avventura in sella.</p>
+            </div>
+
+            <!-- Accordion FAQ -->
+            <div class="space-y-4">
+                <!-- Question 1 -->
+                <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                    <button class="w-full p-6 text-left font-bold text-stone-900 flex justify-between items-center focus:outline-none" onclick="toggleFaq(1)">
+                        <span>Quali sono i requisiti per partecipare ai vostri tour guidati o noleggiare?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-500 transform transition-transform duration-300" id="faq-chevron-1"></i>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 border-t border-stone-50 text-stone-600 text-sm leading-relaxed" id="faq-content-1">
+                        Per partecipare alle nostre attività o usufruire del noleggio è necessario registrarsi temporaneamente come soci della nostra ASD (il modulo si compila alla partenza a Rocchetta Nervina ed ha un costo di €15 annui, comprensivo di assicurazione). È richiesto un documento d'identità valido e l'uso obbligatorio del casco (da noi fornito se sprovvisti).
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                    <button class="w-full p-6 text-left font-bold text-stone-900 flex justify-between items-center focus:outline-none" onclick="toggleFaq(2)">
+                        <span>Posso fare i sentieri della Val Nervia se sono un principiante assoluto?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-500 transform transition-transform duration-300" id="faq-chevron-2"></i>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 border-t border-stone-50 text-stone-600 text-sm leading-relaxed" id="faq-content-2">
+                        Assolutamente sì! Rocchetta Nervina offre diverse partenze pianeggianti e adatte a tutti, comprese strade bianche e mulattiere non troppo ripide. Il nostro "Tour dei Laghetti & Ponti Medievali" è studiato appositamente per chi vuole godersi la natura e i panorami senza alcuna difficoltà tecnica.
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                    <button class="w-full p-6 text-left font-bold text-stone-900 flex justify-between items-center focus:outline-none" onclick="toggleFaq(3)">
+                        <span>Cosa succede in caso di maltempo?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-500 transform transition-transform duration-300" id="faq-chevron-3"></i>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 border-t border-stone-50 text-stone-600 text-sm leading-relaxed" id="faq-content-3">
+                        La sicurezza è il nostro pilastro fondamentale. In caso di forti piogge o allerta meteo idrogeologica, l'ASD si riserva di rinviare o annullare l'uscita guidata. In caso di annullamento da parte nostra, l'acconto versato verrà rimborsato totalmente o tramutato in un voucher valido un anno.
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                    <button class="w-full p-6 text-left font-bold text-stone-900 flex justify-between items-center focus:outline-none" onclick="toggleFaq(4)">
+                        <span>Dove posso parcheggiare a Rocchetta Nervina?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-500 transform transition-transform duration-300" id="faq-chevron-4"></i>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 border-t border-stone-50 text-stone-600 text-sm leading-relaxed" id="faq-content-4">
+                        All'ingresso del borgo di Rocchetta Nervina troverai un ampio parcheggio pubblico gratuito. La nostra sede e punto di partenza/consegna delle biciclette si trova ad appena 2 minuti a piedi dal parcheggio principale, lungo la strada d'ingresso del borgo storico.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-950 text-stone-300 py-16 border-t border-brand-900" id="contatti">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 pb-12 border-b border-brand-900">
+                
+                <!-- Col 1: Brand Info & Mission -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-accent-600 text-white p-2 rounded-xl">
+                            <i data-lucide="bike" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-lg font-black tracking-wider text-white">VAL NERVIA BIKE LAND</span>
+                    </div>
+                    <p class="text-xs text-stone-400 leading-relaxed">
+                        Promuoviamo l'attività sportiva dilettantistica e il turismo sostenibile nella splendida cornice della Val Nervia, in Liguria di Ponente. Esperienze uniche, ecologiche e sicure.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-white text-sm tracking-wide">Naviga</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#servizi" class="hover:text-accent-500 transition-colors">I Nostri Servizi</a></li>
+                        <li><a href="#tours" class="hover:text-accent-500 transition-colors">I Tracciati e Tour</a></li>
+                        <li><a href="#scuola" class="hover:text-accent-500 transition-colors">Scuola Mountain Bike</a></li>
+                        <li><a href="#noleggio" class="hover:text-accent-500 transition-colors">Preventivo Noleggio</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact details -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-white text-sm tracking-wide">Contatti ASD</h4>
+                    <ul class="space-y-2 text-xs text-stone-400">
+                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-accent-500"></i> Via San Rocco 12, Rocchetta Nervina (IM)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-accent-500"></i> +39 345 987 6543 (Segreteria)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-accent-500"></i> info@valnerviabikeland.it</li>
+                        <li class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-accent-500"></i> Aperto tutti i giorni: 08:30 - 18:30</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Newsletter -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-white text-sm tracking-wide">Resta Aggiornato</h4>
+                    <p class="text-xs text-stone-400 leading-relaxed">Ricevi informazioni sulle escursioni domenicali, gli eventi e le offerte promozionali dell'ASD.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="La tua email" class="bg-brand-900 border border-brand-800 rounded-l-xl px-3 py-2 text-xs text-white outline-none w-full focus:border-accent-500">
+                        <button class="bg-accent-600 hover:bg-accent-700 text-white px-4 rounded-r-xl transition-all" aria-label="Iscriviti">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom: legal requirements for Italian ASDs -->
+            <div class="pt-8 text-center sm:flex sm:justify-between sm:items-center space-y-4 sm:space-y-0 text-[11px] text-stone-500">
+                <div class="space-y-1 text-center sm:text-left">
+                    <p>© 2026 Val Nervia Bike Land ASD. Tutti i diritti riservati.</p>
+                    <p>C.F. 90012345678 | P.IVA esente ai sensi dell'Art. 4 DPR 633/72</p>
+                    <p>Affiliata ACSI Settore Ciclismo - Codice Affiliazione ACSI: IM-192837</p>
+                </div>
+                <div class="flex justify-center sm:justify-end gap-4">
+                    <a href="#" class="hover:text-stone-300 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-stone-300 transition-colors">Cookie Policy</a>
+                    <a href="#" class="hover:text-stone-300 transition-colors">Statuto ASD</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR INTERACTIVITY -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu on clicking any link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // 2. Sticky Header Styling on Scroll
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-xl', 'bg-brand-950/95');
+                header.classList.remove('bg-brand-950/90');
+            } else {
+                header.classList.remove('shadow-xl', 'bg-brand-950/95');
+                header.classList.add('bg-brand-950/90');
+            }
+        });
+
+        // 3. Interactive Bike Rental Calculator State & Logic
+        let currentBikeType = 'ebike-full';
+        let currentPricePerDay = 50;
+        let bikeCount = 1;
+        let dayCount = 1;
+        let guideIncluded = false;
+
+        const bikeCards = document.querySelectorAll('.bike-select-card');
+        bikeCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove active classes from all cards
+                bikeCards.forEach(c => {
+                    c.classList.remove('border-brand-500', 'bg-brand-50/20');
+                    c.classList.add('border-stone-200');
+                });
+                // Add active classes to selected card
+                card.classList.remove('border-stone-200');
+                card.classList.add('border-brand-500', 'bg-brand-50/20');
+                
+                // Update internal state
+                currentBikeType = card.getAttribute('data-bike-type');
+                currentPricePerDay = parseInt(card.getAttribute('data-price-day'));
+                
+                // Recalculate price
+                calculatePrice();
+            });
+        });
+
+        function adjustBikes(amount) {
+            bikeCount = Math.max(1, bikeCount + amount);
+            document.getElementById('calc-bike-count').innerText = bikeCount;
+            calculatePrice();
+        }
+
+        function adjustDays(amount) {
+            dayCount = Math.max(1, dayCount + amount);
+            document.getElementById('calc-day-count').innerText = dayCount === 1 ? '1 Giorno' : `${dayCount} Giorni`;
+            calculatePrice();
+        }
+
+        function toggleGuide() {
+            guideIncluded = !guideIncluded;
+            const toggleDot = document.getElementById('calc-guide-toggle-dot');
+            const toggleBtn = document.getElementById('calc-guide-toggle');
+            
+            if (guideIncluded) {
+                toggleDot.classList.remove('left-1', 'bg-stone-400');
+                toggleDot.classList.add('right-1', 'bg-white', 'translate-x-6');
+                toggleBtn.classList.remove('bg-stone-800');
+                toggleBtn.classList.add('bg-accent-600');
+            } else {
+                toggleDot.classList.add('left-1', 'bg-stone-400');
+                toggleDot.classList.remove('right-1', 'bg-white', 'translate-x-6');
+                toggleBtn.classList.add('bg-stone-800');
+                toggleBtn.classList.remove('bg-accent-600');
+            }
+            calculatePrice();
+        }
+
+        function calculatePrice() {
+            // Base Bike Cost
+            let rentalBase = currentPricePerDay * bikeCount * dayCount;
+            document.getElementById('breakdown-rent').innerText = `€${rentalBase}`;
+
+            // Guide Cost (fixed price per day for the group)
+            let guideCost = guideIncluded ? (100 * dayCount) : 0;
+            const guideRow = document.getElementById('breakdown-guide-row');
+            if (guideIncluded) {
+                guideRow.style.display = 'flex';
+                guideRow.querySelector('span:last-child').innerText = `€${guideCost}`;
+            } else {
+                guideRow.style.display = 'none';
+            }
+
+            // Discount: 10% off on bike rent portion if renting for 3 or more days (ASD promo)
+            let discount = 0;
+            const discountRow = document.getElementById('breakdown-discount-row');
+            if (dayCount >= 3) {
+                discount = Math.round(rentalBase * 0.1);
+                discountRow.style.display = 'flex';
+                document.getElementById('breakdown-discount').innerText = `-€${discount}`;
+            } else {
+                discountRow.style.display = 'none';
+            }
+
+            // Grand Total
+            let total = rentalBase + guideCost - discount;
+            document.getElementById('calc-total-price').innerText = `€${total}`;
+        }
+
+        // Auto-fills form when clicking "Prenota questa Configurazione"
+        function fillRentalInquiry() {
+            // Select interest option "Noleggio"
+            document.getElementById('interest').value = 'noleggio';
+            
+            // Build informative message automatically
+            let bikeLabel = 'E-Bike Full Suspension';
+            if (currentBikeType === 'ebike-front') bikeLabel = 'E-Bike Front';
+            if (currentBikeType === 'muscolare-enduro') bikeLabel = 'Muscolare Enduro';
+
+            let msg = `Richiesta configuratore rapido:\n- Tipo Bici: ${bikeLabel}\n- Quantità: ${bikeCount}\n- Durata: ${dayCount} giorno/i\n- Guida Accompagnatrice ASD: ${guideIncluded ? 'SÌ' : 'NO'}\n\nSi prega di inserire le altezze degli utilizzatori sotto:`;
+            document.getElementById('message').value = msg;
+            
+            // Scroll smoothly to form
+            document.getElementById('prenota').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Run calculation once at start
+        calculatePrice();
+
+        // 4. Tour Filtering Logic
+        const filterBtns = document.querySelectorAll('.tour-filter-btn');
+        const tourCards = document.querySelectorAll('.tour-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button classes
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-accent-600', 'text-white');
+                    b.classList.add('bg-stone-800', 'text-stone-300');
+                });
+                btn.classList.remove('bg-stone-800', 'text-stone-300');
+                btn.classList.add('bg-accent-600', 'text-white');
+
+                const filter = btn.getAttribute('data-filter');
+
+                // Filter cards
+                tourCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-difficulty') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 5. Custom Form Submission Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Collect Form Values for prototype simulation (could be linked to an API)
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const interest = document.getElementById('interest').value;
+            
+            if (name && email && phone && interest) {
+                // Hide Form & Show custom success message
+                document.getElementById('booking-form').style.display = 'none';
+                document.getElementById('form-feedback').classList.remove('hidden');
+                
+                // Scroll into view of the feedback
+                document.getElementById('form-feedback').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // 6. FAQ Accordion toggle
+        function toggleFaq(id) {
+            const content = document.getElementById(`faq-content-${id}`);
+            const chevron = document.getElementById(`faq-chevron-${id}`);
+            
+            const isHidden = content.classList.contains('hidden');
+            
+            if (isHidden) {
+                content.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>
