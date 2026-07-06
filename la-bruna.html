@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trail La Bruna - Rocchetta Nervina | Val Nervia Bike Land</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        accent: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Leaflet JS & CSS (Mappe Interattive) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Chart.js (Grafico Altimetria) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        #trail-map {
+            height: 450px;
+            border-radius: 1.5rem;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed w-full z-[100] bg-brand-950/95 backdrop-blur-md border-b border-brand-900" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3">
+                    <div class="bg-accent-600 text-white p-2.5 rounded-xl shadow-lg">
+                        <i data-lucide="bike" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-black tracking-wider text-white block leading-none">VAL NERVIA</span>
+                        <span class="text-xs font-semibold tracking-widest text-accent-500 block">BIKE LAND ASD</span>
+                    </div>
+                </a>
+
+                <!-- Nav Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-200">
+                    <a href="#" class="hover:text-accent-500 transition-colors">Torna alla Home</a>
+                    <a href="#mappa" class="text-accent-500 font-bold">Mappa & Altimetria</a>
+                    <a href="#dettagli" class="hover:text-accent-500 transition-colors font-medium">Specifiche Tecnica</a>
+                    <a href="#accesso" class="hover:text-accent-500 transition-colors font-medium">Come Arrivare</a>
+                    <a href="#reports" class="hover:text-accent-500 transition-colors font-medium">Stato Trail</a>
+                </nav>
+
+                <!-- Back Action -->
+                <div class="hidden md:block">
+                    <a href="#prenota-shuttle" class="bg-brand-800 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl font-bold tracking-wide transition-all text-sm inline-flex items-center gap-2">
+                        <i data-lucide="truck" class="w-4 h-4"></i>
+                        Prenota Shuttle
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-accent-500 focus:outline-none p-2">
+                        <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-950 border-t border-brand-900 px-4 pt-4 pb-6 space-y-3">
+            <a href="#" class="block py-2.5 px-4 rounded-lg text-stone-200 hover:bg-brand-900 hover:text-white transition-colors">Torna alla Home</a>
+            <a href="#mappa" class="block py-2.5 px-4 rounded-lg text-stone-200 hover:bg-brand-900 hover:text-white transition-colors">Mappa & Altimetria</a>
+            <a href="#dettagli" class="block py-2.5 px-4 rounded-lg text-stone-200 hover:bg-brand-900 hover:text-white transition-colors">Specifiche Tecnica</a>
+            <a href="#accesso" class="block py-2.5 px-4 rounded-lg text-stone-200 hover:bg-brand-900 hover:text-white transition-colors">Come Arrivare</a>
+            <div class="pt-4 border-t border-brand-900">
+                <a href="#prenota-shuttle" class="w-full text-center bg-accent-600 hover:bg-accent-700 text-white block py-3 rounded-xl font-bold">
+                    Prenota Shuttle
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-20 bg-brand-950 overflow-hidden text-white">
+        <!-- Background Overlay -->
+        <div class="absolute inset-0 z-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1544192240-4a34feb0104c?q=80&w=1920&auto=format&fit=crop" 
+                 alt="Val Nervia Mountain Trail Backdrop" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-950/80 via-brand-950 to-stone-50 z-0"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-6">
+                <!-- Left Title Content -->
+                <div class="space-y-4 max-w-3xl">
+                    <nav class="flex items-center gap-2 text-xs text-stone-400 font-mono uppercase tracking-wider">
+                        <a href="#" class="hover:text-white">Trail Network</a>
+                        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                        <a href="#" class="hover:text-white">Rocchetta Nervina</a>
+                        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                        <span class="text-accent-500 font-bold">La Bruna</span>
+                    </nav>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="inline-flex items-center gap-1 bg-blue-600/30 border border-blue-500/40 text-blue-400 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span> Difficoltà: Media (Blue Rate)
+                        </span>
+                        <span class="inline-flex items-center gap-1 bg-stone-800 text-stone-300 px-3 py-1 rounded-full text-xs font-mono">
+                            <i data-lucide="tag" class="w-3.5 h-3.5 text-accent-500"></i> Singletrack / Downhill
+                        </span>
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white">
+                        La Bruna <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-500 to-amber-400">Trail</span>
+                    </h1>
+                    <p class="text-lg text-stone-300 leading-relaxed max-w-2xl">
+                        Sentiero per ciclisti esperti o intermedi con buona padronanza del mezzo. Offre una prima parte estremamente panoramica e rocciosa esposta al sole, seguita da una seconda metà dinamica immersa nel fitto bosco della Val Nervia.
+                    </p>
+                </div>
+
+                <!-- Right Quick Stats Dashboard -->
+                <div class="bg-stone-900/90 border border-stone-800 p-6 rounded-3xl backdrop-blur-md w-full lg:w-96 flex flex-col justify-between gap-6 shadow-2xl">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-stone-950 p-4 rounded-2xl border border-stone-800/40">
+                            <span class="text-xs text-stone-400 block font-medium">Distanza</span>
+                            <span class="text-2xl font-black text-white">4.2 km</span>
+                        </div>
+                        <div class="bg-stone-950 p-4 rounded-2xl border border-stone-800/40">
+                            <span class="text-xs text-stone-400 block font-medium">Dislivello Discesa</span>
+                            <span class="text-2xl font-black text-red-500">-449 m</span>
+                        </div>
+                        <div class="bg-stone-950 p-4 rounded-2xl border border-stone-800/40">
+                            <span class="text-xs text-stone-400 block font-medium">Punto Massimo</span>
+                            <span class="text-2xl font-black text-emerald-400">1,138 m</span>
+                        </div>
+                        <div class="bg-stone-950 p-4 rounded-2xl border border-stone-800/40">
+                            <span class="text-xs text-stone-400 block font-medium">Pendenza Media</span>
+                            <span class="text-2xl font-black text-amber-500">10.1%</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-2">
+                        <button onclick="downloadGPX()" class="flex-1 bg-accent-600 hover:bg-accent-700 text-white py-3.5 px-4 rounded-2xl font-bold text-sm tracking-wide transition-all shadow-lg shadow-accent-600/20 inline-flex items-center justify-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i> Scarica GPX
+                        </button>
+                        <a href="https://maps.google.com/?q=43.919470,7.598730" target="_blank" class="bg-stone-800 hover:bg-stone-700 text-stone-200 p-3.5 rounded-2xl transition-all" title="Naviga al Trailhead">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE MAP & ALTITUDE HUB -->
+    <section id="mappa" class="py-12 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Map and Chart Area (Left) -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="bg-white p-4 sm:p-6 rounded-3xl border border-stone-200/80 shadow-xl shadow-stone-200/30">
+                        <div class="flex flex-wrap items-center justify-between mb-4 gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-stone-950 flex items-center gap-2">
+                                    <i data-lucide="map" class="text-brand-500"></i> Mappa del Tracciato Real-Time
+                                </h3>
+                                <p class="text-xs text-stone-500">Usa lo zoom e la mappa per esplorare le curve ed i single-track.</p>
+                            </div>
+                            <span class="text-xs bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-mono">
+                                Lat: 43.91947, Lon: 7.59873
+                            </span>
+                        </div>
+
+                        <!-- Leaflet map container -->
+                        <div id="trail-map" class="shadow-inner border border-stone-200"></div>
+                        
+                        <p class="text-[11px] text-stone-400 mt-2 italic flex items-center gap-1.5 justify-end">
+                            <i data-lucide="info" class="w-3.5 h-3.5"></i> Mappa caricata tramite punti GPS reali forniti da Castrum Barbaire Outdoor.
+                        </p>
+                    </div>
+
+                    <!-- Elevation Profile Chart Card -->
+                    <div class="bg-white p-4 sm:p-6 rounded-3xl border border-stone-200/80 shadow-xl shadow-stone-200/30">
+                        <div class="mb-4">
+                            <h3 class="text-lg font-bold text-stone-950 flex items-center gap-2">
+                                <i data-lucide="trending-up" class="text-brand-500"></i> Profilo Altimetrico Interattivo
+                            </h3>
+                            <p class="text-xs text-stone-500">Muovi il mouse sul grafico per visualizzare l'altimetria corrispondente e la posizione sulla mappa.</p>
+                        </div>
+                        
+                        <!-- Elevation Chart -->
+                        <div class="relative h-64 w-full">
+                            <canvas id="elevation-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specifications and Tools Sidebar (Right) -->
+                <div class="lg:col-span-4 space-y-6">
+                    
+                    <!-- Weather Widget for Rocchetta -->
+                    <div class="bg-gradient-to-br from-brand-900 to-brand-950 text-white p-6 rounded-3xl border border-brand-800 shadow-2xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-emerald-400 tracking-wider uppercase font-mono">Condizioni Locali</span>
+                                <h4 class="text-lg font-bold">Meteo Rocchetta Nervina</h4>
+                            </div>
+                            <div class="bg-white/10 p-2.5 rounded-xl text-yellow-400">
+                                <i data-lucide="sun" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-black">28°C</span>
+                            <span class="text-xs text-stone-300">Cielo Sereno</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs border-t border-brand-800/80 pt-4 text-stone-300">
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="droplets" class="w-3.5 h-3.5 text-accent-500"></i> Umidità: 63%
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="sunset" class="w-3.5 h-3.5 text-accent-500"></i> Tramonto: 21:14
+                            </div>
+                        </div>
+
+                        <div class="bg-brand-950/60 p-3 rounded-xl text-[11px] text-stone-300 flex items-start gap-2 border border-brand-900">
+                            <i data-lucide="shield-alert" class="w-5 h-5 text-accent-500 shrink-0 mt-0.5"></i>
+                            <span>Sentiero asciutto, ottime condizioni di grip sia nella parte esposta che nel sottobosco.</span>
+                        </div>
+                    </div>
+
+                    <!-- Ride ETA & Speed Calculator -->
+                    <div class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-xl shadow-stone-200/30 space-y-4">
+                        <h4 class="font-bold text-stone-950 text-sm tracking-wider uppercase flex items-center gap-2">
+                            <i data-lucide="calculator" class="text-brand-500"></i> Stima Tempo di Percorrenza
+                        </h4>
+                        <p class="text-xs text-stone-500 leading-normal">Imposta la tua andatura media e calcola l'ETA approssimativa di discesa sul sentiero di 4.2 km.</p>
+                        
+                        <div class="space-y-3">
+                            <label class="block text-xs font-bold text-stone-700">Seleziona Andatura:</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="calculateETA(8)" class="eta-btn px-3 py-2 text-xs rounded-xl border border-stone-200 bg-stone-50 font-bold hover:border-brand-500 active-eta" id="eta-btn-slow">Tranquillo (8 km/h)</button>
+                                <button onclick="calculateETA(15)" class="eta-btn px-3 py-2 text-xs rounded-xl border border-stone-200 bg-stone-50 font-bold hover:border-brand-500" id="eta-btn-medium">Attivo (15 km/h)</button>
+                                <button onclick="calculateETA(25)" class="eta-btn px-3 py-2 text-xs rounded-xl border border-stone-200 bg-stone-50 font-bold hover:border-brand-500" id="eta-btn-fast">Race (25 km/h)</button>
+                            </div>
+
+                            <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/60 flex items-center justify-between text-sm mt-2">
+                                <span class="font-medium text-stone-600">Tempo stimato:</span>
+                                <span class="text-lg font-black text-accent-600" id="calculated-eta-time">31 Minuti</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Access Information & Safety Notes -->
+                    <div class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-xl shadow-stone-200/30 space-y-4">
+                        <h4 class="font-bold text-stone-950 text-sm tracking-wider uppercase flex items-center gap-2">
+                            <i data-lucide="signpost" class="text-brand-500"></i> Informazioni d'Accesso
+                        </h4>
+                        
+                        <div class="space-y-3 text-xs leading-relaxed text-stone-600">
+                            <div class="p-3 bg-stone-50 border-l-4 border-accent-600 rounded-r-xl">
+                                <p class="font-bold text-stone-900 mb-1">Come raggiungere la partenza (Trailhead):</p>
+                                Dall'ultimo tornante della strada che porta al rifugio Gouta si procede diritti sulla strada militare per circa 1Km. In prossimità di un casotto di cemento armato parte il sentiero.
+                            </div>
+
+                            <div class="flex items-center gap-2 text-stone-900">
+                                <i data-lucide="info" class="w-4 h-4 text-brand-500"></i>
+                                <span><strong>Punto di Arrivo:</strong> Rocchetta Nervina (borgo storico)</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-stone-900">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-brand-500"></i>
+                                <span>Discesa consigliata con caschi integrali e protezioni.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNICAL PARAMETERS & DETAILS -->
+    <section id="dettagli" class="py-16 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-2">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-800">Dettagli Tecnici</span>
+                <h2 class="text-3xl font-bold text-stone-950">Scheda Tecnica "La Bruna"</h2>
+                <p class="text-stone-600 text-sm">Le specifiche ufficiali certificate per i soci e riders di Val Nervia Bike Land ASD.</p>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-stone-200/60 space-y-3">
+                    <div class="bg-brand-100 text-brand-800 w-10 h-10 rounded-xl flex items-center justify-center">
+                        <i data-lucide="navigation-2" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-stone-900">Attività Ammesse</h4>
+                    <ul class="text-xs text-stone-600 space-y-1">
+                        <li>• Mountain Bike (DH / AM)</li>
+                        <li>• E-Bike (Fino a Classe 1)</li>
+                        <li>• Escursionismo (Hike / SAC T1)</li>
+                        <li>• Trail Running</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-stone-200/60 space-y-3">
+                    <div class="bg-brand-100 text-brand-800 w-10 h-10 rounded-xl flex items-center justify-center">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-stone-900">Direzione & Navigazione</h4>
+                    <p class="text-xs text-stone-600 leading-normal">
+                        <strong>Direzione Primaria:</strong> Discesa.<br>
+                        Il sentiero presenta un orientamento prevalentemente DH, la risalita in bici è molto ripida ed è catalogata come "Black Diamond" (consigliato spingere o risalita shuttle).
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-stone-200/60 space-y-3">
+                    <div class="bg-brand-100 text-brand-800 w-10 h-10 rounded-xl flex items-center justify-center">
+                        <i data-lucide="eye" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-stone-900">Visibilità del Trail</h4>
+                    <p class="text-xs text-stone-600 leading-normal">
+                        <strong>Variabile:</strong> A tratti difficile da seguire per la presenza di foglie secche ed aghi di pino nella seconda parte del bosco. Si raccomanda l'uso del GPS/GPX scaricato.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-stone-200/60 space-y-3">
+                    <div class="bg-brand-100 text-brand-800 w-10 h-10 rounded-xl flex items-center justify-center">
+                        <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-stone-900">Gestione & Manutenzione</h4>
+                    <p class="text-xs text-stone-600 leading-normal">
+                        Il sentiero è mantenuto dall'associazione locale <strong>Castrum Barbaire Outdoor</strong> in collaborazione con l'ASD Val Nervia Bike Land. Rispetta la fauna locale ed i cani al guinzaglio.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL-TIME COMMUNITY STATUS REPORTS -->
+    <section id="reports" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-stone-50 rounded-3xl p-8 border border-stone-200/60 shadow-xl space-y-8">
+                <div class="text-center space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-600 bg-accent-100 px-3 py-1 rounded-full">Community Updates</span>
+                    <h3 class="text-2xl font-black text-stone-950">Segnala lo Stato del Sentiero</h3>
+                    <p class="text-stone-500 text-sm">Hai appena girato sulla "Bruna"? Invia un aggiornamento rapido sullo stato del grip, alberi caduti o manutenzione.</p>
+                </div>
+
+                <!-- Active Report Feed -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-stone-950 text-xs tracking-wider uppercase">Ultimi Report dei Soci:</h4>
+                    
+                    <div id="reports-container" class="space-y-3">
+                        <!-- Report 1 -->
+                        <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-start gap-3 text-xs shadow-sm">
+                            <span class="bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-1 rounded-full uppercase text-[10px]">Asciutto</span>
+                            <div class="flex-1 space-y-1">
+                                <p class="text-stone-800 font-medium">"Girato oggi pomeriggio, asciutto e grip perfetto in tutto il sottobosco. Qualche pietra mossa nei tornanti alti ma nulla di preoccupante."</p>
+                                <span class="text-stone-400 block text-[10px]">Inviato da: Luca M. (Guida ASD) • Oggi</span>
+                            </div>
+                        </div>
+
+                        <!-- Report 2 -->
+                        <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-start gap-3 text-xs shadow-sm">
+                            <span class="bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-1 rounded-full uppercase text-[10px]">Asciutto</span>
+                            <div class="flex-1 space-y-1">
+                                <p class="text-stone-800 font-medium">"Nulla da segnalare, sentiero in condizioni ideali. Fantastico il panorama in alto."</p>
+                                <span class="text-stone-400 block text-[10px]">Inviato da: Marco V. • 3 Giorni fa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add New Report Form -->
+                <div class="border-t border-stone-200 pt-6 space-y-4">
+                    <h4 class="font-bold text-stone-950 text-xs tracking-wider uppercase">Invia un report:</h4>
+                    <form id="trail-report-form" onsubmit="submitTrailReport(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                        <div class="sm:col-span-4">
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Stato Sentiero *</label>
+                            <select id="report-status" required class="w-full bg-white border border-stone-200 rounded-xl px-3 py-2.5 text-xs text-stone-800 outline-none focus:border-brand-500">
+                                <option value="Asciutto">Asciutto / Ottimo</option>
+                                <option value="Umido">Umido / Grip Medio</option>
+                                <option value="Fangoso">Fangoso</option>
+                                <option value="Ostacoli">Ostacolato (Alberi/Frane)</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-8">
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Il tuo commento *</label>
+                            <input type="text" id="report-comment" required placeholder="Esempio: Albero caduto a metà bosco, fango nell'ultimo tratto..." class="w-full bg-white border border-stone-200 rounded-xl px-3 py-2.5 text-xs text-stone-800 outline-none focus:border-brand-500">
+                        </div>
+                        <div class="sm:col-span-8">
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Tuo Nome / Nickname *</label>
+                            <input type="text" id="report-author" required placeholder="Esempio: Roberto B." class="w-full bg-white border border-stone-200 rounded-xl px-3 py-2.5 text-xs text-stone-800 outline-none focus:border-brand-500">
+                        </div>
+                        <div class="sm:col-span-4 flex items-end">
+                            <button type="submit" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-md">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Invia Segnalazione
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHUTTLE & GUIDED TOUR BOOKING -->
+    <section id="prenota-shuttle" class="py-16 bg-stone-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-500">Servizio Shuttle ASD</span>
+                    <h2 class="text-3xl sm:text-5xl font-black leading-tight">Vuoi girare La Bruna senza fare fatica in salita?</h2>
+                    <p class="text-stone-400 text-sm sm:text-base leading-relaxed">
+                        Il nostro furgone shuttle a 9 posti parte da Rocchetta Nervina ed effettua risalite organizzate per i soci fino al tornante del Rifugio Gouta. Risparmia le gambe per la discesa panoramica de La Bruna e fatti accompagnare da una guida locale dell'ASD per scendere in totale sicurezza.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-2.5 text-xs">
+                            <div class="bg-brand-500/20 text-brand-400 p-2 rounded-lg">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-white">Risalita Assistita</h5>
+                                <p class="text-stone-400">Shuttle attrezzato con carrello per bici da DH ed Enduro.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5 text-xs">
+                            <div class="bg-brand-500/20 text-brand-400 p-2 rounded-lg">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-white">Pacchetto Gruppo</h5>
+                                <p class="text-stone-400">Tariffe scontate per gruppi di soci ASD (minimo 4 persone).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Micro Booking Card Form -->
+                <div class="lg:col-span-5 bg-stone-950 p-6 sm:p-8 rounded-3xl border border-stone-800 space-y-4">
+                    <h4 class="font-bold text-white text-lg">Richiedi Risalita Shuttle</h4>
+                    <p class="text-stone-400 text-xs">Compila per essere ricontattato in un'ora dallo staff dell'ASD.</p>
+                    
+                    <form id="shuttle-booking-form" onsubmit="handleShuttleBooking(event)" class="space-y-4 text-xs text-stone-800">
+                        <div class="space-y-1">
+                            <label class="block font-bold text-stone-400 uppercase tracking-wider text-[10px]">Tuo Nome *</label>
+                            <input type="text" id="shuttle-name" required class="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-white outline-none focus:border-accent-500" placeholder="Esempio: Mario Rossi">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="block font-bold text-stone-400 uppercase tracking-wider text-[10px]">WhatsApp / Tel *</label>
+                                <input type="tel" id="shuttle-phone" required class="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-white outline-none focus:border-accent-500" placeholder="+39 345...">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="block font-bold text-stone-400 uppercase tracking-wider text-[10px]">Data Richiesta *</label>
+                                <input type="date" id="shuttle-date" required class="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-white outline-none focus:border-accent-500">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block font-bold text-stone-400 uppercase tracking-wider text-[10px]">Numero di Ciclisti *</label>
+                            <select id="shuttle-riders" class="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-white outline-none focus:border-accent-500">
+                                <option value="1">1 Rider</option>
+                                <option value="2">2 Riders</option>
+                                <option value="3">3 Riders</option>
+                                <option value="4">4+ Riders (Gruppo)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full bg-accent-600 hover:bg-accent-700 text-white font-bold py-3.5 rounded-xl text-center shadow-lg shadow-accent-600/20 transition-all flex items-center justify-center gap-1.5">
+                            <i data-lucide="send" class="w-4 h-4"></i> Invia Richiesta Shuttle
+                        </button>
+                    </form>
+
+                    <!-- Success Feedback -->
+                    <div id="shuttle-feedback" class="hidden p-4 rounded-xl bg-emerald-900/30 border border-emerald-500/40 text-emerald-300 text-center text-xs space-y-1.5">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 mx-auto"></i>
+                        <h5 class="font-bold">Richiesta Ricevuta!</h5>
+                        <p class="text-stone-300">Ti contatteremo su WhatsApp per coordinare l'orario di ritrovo a Rocchetta.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-950 text-stone-300 py-12 border-t border-brand-900 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-wrap items-center justify-between gap-6 border-b border-brand-900 pb-8">
+                <!-- Branding logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-accent-600 text-white p-2 rounded-xl">
+                        <i data-lucide="bike" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <span class="text-base font-black tracking-wider text-white block leading-none">VAL NERVIA BIKE LAND</span>
+                        <span class="text-[10px] tracking-wider text-accent-500 font-bold block uppercase">Associazione Sportiva Dilettantistica</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 text-stone-400 font-medium">
+                    <a href="#" class="hover:text-white transition-colors">Home Site</a>
+                    <a href="#mappa" class="hover:text-white transition-colors">La Bruna GPS Map</a>
+                    <a href="#dettagli" class="hover:text-white transition-colors">Manuale Sentieri</a>
+                </div>
+            </div>
+
+            <div class="sm:flex sm:justify-between sm:items-center space-y-4 sm:space-y-0 text-[11px] text-stone-500">
+                <div class="space-y-1">
+                    <p>© 2026 Val Nervia Bike Land ASD. Tutti i diritti riservati.</p>
+                    <p>Affiliata ACSI Settore Ciclismo - Registro Nazionale delle Attività Sportive Dilettantistiche n. 283109</p>
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-stone-400 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-stone-400 transition-colors">Statuto ASD</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GPX DATABASE & INTERACTIVE APP SCRIPT -->
+    <script>
+        // Raw GPX points parsed directly from the user's dataset
+        // Format: [Latitude, Longitude, Elevation (meters)]
+        const gpxPoints = [
+            [43.91947, 7.59873, 1138],
+            [43.91945, 7.59874, 1138],
+            [43.91945, 7.59880, 1131],
+            [43.91954, 7.59883, 1131],
+            [43.91980, 7.59902, 1140],
+            [43.91995, 7.59916, 1134],
+            [43.92015, 7.59931, 1132],
+            [43.92022, 7.59939, 1132],
+            [43.92027, 7.59941, 1132],
+            [43.92036, 7.59950, 1132],
+            [43.92052, 7.59960, 1131],
+            [43.92057, 7.59966, 1131],
+            [43.92067, 7.59971, 1131],
+            [43.92069, 7.59975, 1131],
+            [43.92019, 7.59956, 1132],
+            [43.92001, 7.59946, 1127],
+            [43.91983, 7.59932, 1118],
+            [43.91969, 7.59924, 1130],
+            [43.91960, 7.59921, 1130],
+            [43.91940, 7.59909, 1122],
+            [43.91914, 7.59899, 1124],
+            [43.91899, 7.59889, 1116],
+            [43.91892, 7.59883, 1116],
+            [43.91888, 7.59877, 1116],
+            [43.91884, 7.59877, 1116],
+            [43.91882, 7.59879, 1116],
+            [43.91882, 7.59885, 1116],
+            [43.91892, 7.59896, 1116],
+            [43.91902, 7.59904, 1108],
+            [43.91912, 7.59908, 1117],
+            [43.91913, 7.59910, 1117],
+            [43.91944, 7.59928, 1122],
+            [43.91951, 7.59930, 1122],
+            [43.91969, 7.59947, 1118],
+            [43.91991, 7.59963, 1116],
+            [43.92004, 7.59977, 1116],
+            [43.92001, 7.59976, 1116],
+            [43.91985, 7.59968, 1106],
+            [43.91981, 7.59964, 1106],
+            [43.91971, 7.59959, 1106],
+            [43.91970, 7.59957, 1118],
+            [43.91943, 7.59940, 1112],
+            [43.91921, 7.59931, 1106],
+            [43.91915, 7.59926, 1117],
+            [43.91911, 7.59926, 1117],
+            [43.91897, 7.59920, 1108],
+            [43.91875, 7.59905, 1108],
+            [43.91866, 7.59894, 1103],
+            [43.91864, 7.59895, 1103],
+            [43.91867, 7.59902, 1103],
+            [43.91874, 7.59911, 1094],
+            [43.91889, 7.59924, 1108],
+            [43.91920, 7.59941, 1106],
+            [43.91934, 7.59947, 1112],
+            [43.91940, 7.59952, 1112],
+            [43.91952, 7.59957, 1112],
+            [43.91966, 7.59970, 1106],
+            [43.92004, 7.59999, 1103],
+            [43.92033, 7.60015, 1099],
+            [43.92044, 7.60020, 1100],
+            [43.92050, 7.60020, 1100],
+            [43.92049, 7.60022, 1100],
+            [43.92037, 7.60019, 1099],
+            [43.92025, 7.60013, 1113],
+            [43.92005, 7.60007, 1103],
+            [43.92003, 7.60005, 1103],
+            [43.91999, 7.60005, 1103],
+            [43.91975, 7.59989, 1094],
+            [43.91966, 7.59985, 1106],
+            [43.91957, 7.59976, 1100],
+            [43.91945, 7.59973, 1100],
+            [43.91927, 7.59963, 1088],
+            [43.91924, 7.59963, 1088],
+            [43.91920, 7.59960, 1088],
+            [43.91902, 7.59954, 1096],
+            [43.91867, 7.59939, 1084],
+            [43.91838, 7.59906, 1082],
+            [43.91826, 7.59888, 1090],
+            [43.91825, 7.59897, 1090],
+            [43.91830, 7.59914, 1082],
+            [43.91836, 7.59926, 1082],
+            [43.91844, 7.59939, 1076],
+            [43.91848, 7.59942, 1084],
+            [43.91850, 7.59947, 1084],
+            [43.91857, 7.59954, 1084],
+            [43.91887, 7.59976, 1082],
+            [43.91896, 7.59979, 1082],
+            [43.91921, 7.59994, 1073],
+            [43.91926, 7.59995, 1073],
+            [43.91936, 7.60004, 1086],
+            [43.91948, 7.60006, 1086],
+            [43.91958, 7.60018, 1074],
+            [43.91971, 7.60028, 1083],
+            [43.92002, 7.60045, 1080],
+            [43.92014, 7.60054, 1086],
+            [43.92020, 7.60055, 1086],
+            [43.92019, 7.60058, 1086],
+            [43.92016, 7.60059, 1086],
+            [43.92011, 7.60058, 1080],
+            [43.91967, 7.60041, 1083],
+            [43.91951, 7.60030, 1074],
+            [43.91944, 7.60021, 1074],
+            [43.91940, 7.60022, 1074],
+            [43.91932, 7.60021, 1074],
+            [43.91926, 7.60016, 1064],
+            [43.91918, 7.60015, 1064],
+            [43.91896, 7.60002, 1066],
+            [43.91891, 7.60002, 1066],
+            [43.91863, 7.59989, 1064],
+            [43.91840, 7.59971, 1068],
+            [43.91836, 7.59965, 1068],
+            [43.91821, 7.59952, 1076],
+            [43.91820, 7.59954, 1076],
+            [43.91828, 7.59967, 1068],
+            [43.91849, 7.59989, 1064],
+            [43.91868, 7.60003, 1064],
+            [43.91898, 7.60017, 1059],
+            [43.91906, 7.60027, 1064],
+            [43.91923, 7.60036, 1064],
+            [43.91930, 7.60042, 1056],
+            [43.91914, 7.60038, 1064],
+            [43.91904, 7.60033, 1064],
+            [43.91898, 7.60027, 1059],
+            [43.91869, 7.60022, 1055],
+            [43.91867, 7.60023, 1055],
+            [43.91857, 7.60018, 1055],
+            [43.91854, 7.60018, 1055],
+            [43.91835, 7.60006, 1057],
+            [43.91820, 7.59991, 1057],
+            [43.91814, 7.59987, 1045],
+            [43.91813, 7.59984, 1056],
+            [43.91795, 7.59967, 1056],
+            [43.91793, 7.59963, 1056],
+            [43.91784, 7.59954, 1049],
+            [43.91781, 7.59948, 1049],
+            [43.91779, 7.59946, 1049],
+            [43.91776, 7.59946, 1049],
+            [43.91789, 7.59972, 1041],
+            [43.91804, 7.59991, 1045],
+            [43.91813, 7.60007, 1045],
+            [43.91841, 7.60045, 1034],
+            [43.91855, 7.60057, 1043],
+            [43.91854, 7.60059, 1043],
+            [43.91849, 7.60058, 1043],
+            [43.91831, 7.6005, 1034],
+            [43.91826, 7.60046, 1034],
+            [43.91825, 7.60043, 1034],
+            [43.91816, 7.60037, 1038],
+            [43.91794, 7.60029, 1038],
+            [43.9178, 7.60017, 1026],
+            [43.91772, 7.60014, 1026],
+            [43.91769, 7.60017, 1026],
+            [43.91770, 7.60025, 1026],
+            [43.91755, 7.60018, 1015],
+            [43.91751, 7.60020, 1015],
+            [43.91745, 7.60015, 1015],
+            [43.91742, 7.60016, 1015],
+            [43.91743, 7.60025, 1015],
+            [43.91749, 7.60041, 1015],
+            [43.91757, 7.60053, 1005],
+            [43.91774, 7.60071, 1008],
+            [43.91789, 7.60075, 1008],
+            [43.91793, 7.60078, 1016],
+            [43.91802, 7.60099, 1005],
+            [43.91810, 7.60110, 1005],
+            [43.91814, 7.60112, 1005],
+            [43.91814, 7.60115, 1005],
+            [43.91804, 7.60110, 1005],
+            [43.91797, 7.60103, 1005],
+            [43.91790, 7.60092, 1008],
+            [43.91785, 7.60090, 1008],
+            [43.91773, 7.60093, 1008],
+            [43.91761, 7.60091, 999],
+            [43.91753, 7.60088, 999],
+            [43.91740, 7.60078, 999],
+            [43.91727, 7.60063, 995],
+            [43.91712, 7.60039, 1003],
+            [43.91690, 7.60015, 987],
+            [43.91681, 7.59995, 993],
+            [43.91679, 7.60001, 978],
+            [43.91683, 7.60021, 987],
+            [43.91690, 7.60041, 987],
+            [43.91701, 7.60063, 984],
+            [43.91706, 7.60082, 978],
+            [43.91720, 7.60106, 980],
+            [43.91722, 7.60113, 980],
+            [43.91725, 7.60117, 980],
+            [43.91726, 7.60123, 980],
+            [43.91734, 7.60136, 970],
+            [43.91745, 7.60148, 980],
+            [43.91738, 7.60156, 972],
+            [43.91734, 7.60158, 963],
+            [43.91734, 7.60164, 963],
+            [43.91739, 7.60171, 972],
+            [43.91747, 7.60174, 972],
+            [43.91752, 7.60174, 972],
+            [43.91751, 7.60176, 972],
+            [43.91745, 7.60177, 972],
+            [43.91734, 7.60189, 959],
+            [43.91727, 7.60191, 959],
+            [43.91727, 7.60196, 959],
+            [43.91731, 7.60202, 959],
+            [43.91730, 7.60204, 959],
+            [43.91718, 7.60201, 959],
+            [43.91702, 7.60202, 947],
+            [43.91693, 7.60199, 947],
+            [43.91681, 7.60204, 947],
+            [43.91680, 7.60213, 922],
+            [43.91682, 7.60228, 944],
+            [43.91680, 7.60240, 918],
+            [43.91690, 7.60255, 931],
+            [43.91713, 7.60278, 927],
+            [43.91719, 7.60281, 927],
+            [43.91727, 7.60288, 927],
+            [43.91732, 7.60289, 927],
+            [43.91729, 7.60294, 918],
+            [43.91720, 7.60294, 918],
+            [43.91716, 7.60298, 918],
+            [43.91698, 7.60303, 910],
+            [43.91698, 7.60306, 910],
+            [43.91713, 7.60322, 907],
+            [43.91722, 7.60325, 907],
+            [43.91726, 7.60324, 907],
+            [43.91732, 7.60334, 907],
+            [43.91738, 7.60335, 912],
+            [43.91736, 7.60341, 907],
+            [43.91737, 7.60348, 897],
+            [43.91741, 7.60352, 897],
+            [43.91748, 7.60353, 897],
+            [43.91757, 7.60366, 897],
+            [43.91755, 7.60370, 897],
+            [43.91744, 7.60372, 897],
+            [43.91740, 7.60375, 897],
+            [43.91738, 7.60380, 884],
+            [43.91739, 7.60382, 884],
+            [43.91744, 7.60385, 884],
+            [43.91746, 7.60392, 884],
+            [43.91753, 7.60400, 884],
+            [43.91764, 7.60406, 878],
+            [43.91774, 7.60407, 878],
+            [43.91777, 7.60410, 878],
+            [43.91777, 7.60413, 878],
+            [43.91772, 7.60422, 878],
+            [43.91764, 7.60427, 878],
+            [43.91759, 7.60424, 877],
+            [43.91755, 7.60431, 869],
+            [43.91749, 7.60437, 869],
+            [43.91757, 7.60439, 869],
+            [43.91764, 7.60444, 874],
+            [43.91770, 7.60445, 874],
+            [43.91771, 7.60447, 874],
+            [43.91768, 7.60447, 874],
+            [43.91761, 7.60457, 869],
+            [43.91759, 7.60464, 866],
+            [43.91763, 7.60494, 866],
+            [43.91760, 7.60502, 866],
+            [43.91761, 7.60518, 864],
+            [43.91754, 7.60538, 864],
+            [43.91756, 7.60572, 865],
+            [43.91751, 7.60584, 865],
+            [43.91748, 7.60611, 864],
+            [43.91743, 7.60626, 863],
+            [43.91743, 7.60635, 863],
+            [43.91729, 7.60654, 851],
+            [43.91716, 7.60659, 851],
+            [43.91708, 7.60667, 846],
+            [43.91703, 7.60669, 846],
+            [43.91700, 7.60668, 846],
+            [43.91697, 7.60669, 846],
+            [43.91689, 7.60673, 846],
+            [43.91685, 7.60677, 846],
+            [43.91687, 7.60685, 844],
+            [43.91692, 7.60692, 844],
+            [43.91692, 7.60700, 844],
+            [43.91697, 7.60704, 844],
+            [43.91708, 7.60706, 844],
+            [43.91715, 7.60713, 835],
+            [43.91718, 7.60713, 835],
+            [43.91718, 7.60715, 835],
+            [43.91713, 7.60716, 835],
+            [43.91703, 7.60724, 838],
+            [43.91689, 7.60749, 832],
+            [43.91687, 7.60756, 832],
+            [43.91688, 7.60761, 832],
+            [43.91679, 7.60772, 825],
+            [43.91680, 7.60774, 825],
+            [43.91682, 7.60773, 817],
+            [43.91688, 7.60776, 817],
+            [43.91693, 7.60775, 817],
+            [43.91694, 7.60777, 817],
+            [43.91686, 7.60793, 805],
+            [43.91688, 7.60794, 805],
+            [43.91692, 7.60793, 805],
+            [43.91697, 7.60794, 805],
+            [43.91701, 7.60792, 805],
+            [43.91705, 7.60793, 805],
+            [43.91706, 7.60799, 805],
+            [43.91713, 7.60803, 798],
+            [43.91715, 7.60806, 798],
+            [43.91708, 7.60810, 805],
+            [43.91698, 7.60812, 805],
+            [43.91686, 7.60824, 795],
+            [43.91679, 7.60841, 800],
+            [43.91671, 7.60848, 787],
+            [43.91669, 7.60864, 787],
+            [43.91671, 7.60870, 787],
+            [43.91668, 7.60874, 787],
+            [43.91666, 7.60884, 776],
+            [43.91662, 7.60888, 776],
+            [43.91661, 7.60895, 776],
+            [43.91657, 7.60900, 776],
+            [43.91650, 7.60905, 774],
+            [43.91650, 7.60908, 774],
+            [43.91645, 7.60911, 774],
+            [43.91637, 7.60920, 774],
+            [43.91633, 7.60923, 774],
+            [43.91621, 7.60927, 775],
+            [43.91612, 7.60934, 762],
+            [43.91608, 7.60942, 762],
+            [43.91606, 7.60953, 762],
+            [43.91592, 7.60980, 758],
+            [43.91571, 7.61003, 748],
+            [43.91566, 7.61012, 748],
+            [43.91559, 7.61018, 739],
+            [43.91561, 7.61022, 739],
+            [43.91584, 7.61027, 739],
+            [43.91587, 7.61030, 739],
+            [43.91599, 7.61034, 732],
+            [43.91606, 7.61032, 732],
+            [43.91619, 7.61034, 732],
+            [43.91622, 7.61031, 732],
+            [43.91623, 7.61033, 732],
+            [43.91619, 7.61042, 719],
+            [43.91620, 7.61044, 719],
+            [43.91623, 7.61043, 719],
+            [43.91628, 7.61047, 715],
+            [43.91631, 7.61047, 715],
+            [43.91642, 7.61053, 715],
+            [43.91648, 7.61046, 715],
+            [43.91661, 7.61039, 720],
+            [43.91666, 7.61043, 710]
+        ];
+
+        let map;
+        let mapPoints = gpxPoints.map(p => [p[0], p[1]]);
+        let cursorMarker;
+        let polyline;
+
+        window.onload = function() {
+            // Initialize Leaflet Map centered on the trail's middle point
+            const midIndex = Math.floor(gpxPoints.length / 2);
+            map = L.map('trail-map').setView([gpxPoints[midIndex][0], gpxPoints[midIndex][1]], 14);
+
+            // Add OpenTopoMap terrain tiles for outdoor visual style
+            L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+                maxZoom: 17,
+                attribution: 'Map data: &copy; OpenTopoMap contributors'
+            }).addTo(map);
+
+            // Draw GPX Polyline Track (Green Line)
+            polyline = L.polyline(mapPoints, {
+                color: '#22c55e',
+                weight: 5,
+                opacity: 0.85,
+                lineJoin: 'round'
+            }).addTo(map);
+
+            // Add Custom Start (Green) and End (Red) Pin Markers
+            const startIcon = L.divIcon({
+                className: 'custom-pin-start',
+                html: `<div class="bg-emerald-500 text-white w-6 h-6 rounded-full flex items-center justify-center border-2 border-white shadow-lg text-[10px] font-black">START</div>`,
+                iconSize: [30, 30],
+                iconAnchor: [15, 15]
+            });
+            const endIcon = L.divIcon({
+                className: 'custom-pin-end',
+                html: `<div class="bg-red-600 text-white w-6 h-6 rounded-full flex items-center justify-center border-2 border-white shadow-lg text-[10px] font-black">END</div>`,
+                iconSize: [30, 30],
+                iconAnchor: [15, 15]
+            });
+
+            L.marker(mapPoints[0], {icon: startIcon}).addTo(map).bindPopup("<b>Partenza Trail La Bruna</b><br>Quota: 1,138 m");
+            L.marker(mapPoints[mapPoints.length - 1], {icon: endIcon}).addTo(map).bindPopup("<b>Fine Trail La Bruna</b><br>Quota: 710 m");
+
+            // Setup real-time hover tracking cursor marker
+            cursorMarker = L.circleMarker([gpxPoints[0][0], gpxPoints[0][1]], {
+                color: '#ea580c',
+                fillColor: '#ea580c',
+                fillOpacity: 0.9,
+                radius: 8
+            }).addTo(map);
+
+            // Build Elevation Profile Chart
+            buildElevationChart();
+            lucide.createIcons();
+        };
+
+        function buildElevationChart() {
+            // Generate labels representing progressive distance (simplified approximation of cumulative meters)
+            const labels = [];
+            const dataPoints = [];
+            let totalDistance = 4.2; // total trail length in km
+            
+            for (let i = 0; i < gpxPoints.length; i++) {
+                let progressFraction = i / (gpxPoints.length - 1);
+                let currentKm = (progressFraction * totalDistance).toFixed(2);
+                labels.push(`${currentKm} km`);
+                dataPoints.push(gpxPoints[i][2]); // elevation value
+            }
+
+            const ctx = document.getElementById('elevation-chart').getContext('2d');
+            
+            // Render custom line chart
+            const elevationChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Quota Altimetrica (metri)',
+                        data: dataPoints,
+                        borderColor: '#22c55e',
+                        borderWidth: 3,
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        fill: true,
+                        tension: 0.2,
+                        pointRadius: 0,
+                        pointHoverRadius: 6,
+                        pointHoverBackgroundColor: '#ea580c',
+                        pointHoverBorderColor: '#ffffff',
+                        pointHoverBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { maxTicksLimit: 10, color: '#78716c', font: { size: 10 } }
+                        },
+                        y: {
+                            grid: { color: '#e7e5e4' },
+                            ticks: { color: '#78716c', font: { size: 10 } }
+                        }
+                    },
+                    hover: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    onHover: (event, chartElements) => {
+                        // Sincronizzazione interattiva: Muove il punto sulla mappa quando si passa sul grafico!
+                        if (chartElements && chartElements.length > 0) {
+                            const index = chartElements[0].index;
+                            const targetCoords = gpxPoints[index];
+                            if (targetCoords) {
+                                cursorMarker.setLatLng([targetCoords[0], targetCoords[1]]);
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Speed/ETA Calculator
+        function calculateETA(avgSpeed) {
+            const distance = 4.2; // km
+            const timeInHours = distance / avgSpeed;
+            const timeInMinutes = Math.round(timeInHours * 60);
+
+            // Update UI text
+            document.getElementById('calculated-eta-time').innerText = `${timeInMinutes} Minuti`;
+
+            // Handle button highlighting classes
+            document.querySelectorAll('.eta-btn').forEach(btn => btn.classList.remove('border-brand-500', 'bg-brand-50/20', 'text-brand-800'));
+            
+            if (avgSpeed === 8) document.getElementById('eta-btn-slow').classList.add('border-brand-500', 'bg-brand-50/20', 'text-brand-800');
+            if (avgSpeed === 15) document.getElementById('eta-btn-medium').classList.add('border-brand-500', 'bg-brand-50/20', 'text-brand-800');
+            if (avgSpeed === 25) document.getElementById('eta-btn-fast').classList.add('border-brand-500', 'bg-brand-50/20', 'text-brand-800');
+        }
+
+        // Community status submission simulator
+        function submitTrailReport(event) {
+            event.preventDefault();
+            const status = document.getElementById('report-status').value;
+            const comment = document.getElementById('report-comment').value;
+            const author = document.getElementById('report-author').value;
+
+            // Simple markup generator
+            let badgeColorClass = "bg-emerald-100 text-emerald-800";
+            if (status === 'Fangoso' || status === 'Umido') badgeColorClass = "bg-amber-100 text-amber-800";
+            if (status === 'Ostacoli') badgeColorClass = "bg-red-100 text-red-800 text-white";
+
+            const newReportHtml = `
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-start gap-3 text-xs shadow-sm animate-bounce-slow">
+                    <span class="${badgeColorClass} font-extrabold px-2.5 py-1 rounded-full uppercase text-[10px]">${status}</span>
+                    <div class="flex-1 space-y-1">
+                        <p class="text-stone-800 font-medium">"${comment}"</p>
+                        <span class="text-stone-400 block text-[10px]">Inviato da: ${author} • Adesso</span>
+                    </div>
+                </div>
+            `;
+
+            // Prepend new report
+            document.getElementById('reports-container').insertAdjacentHTML('afterbegin', newReportHtml);
+
+            // Reset form inputs
+            document.getElementById('report-comment').value = '';
+            document.getElementById('report-author').value = '';
+        }
+
+        // Dynamic GPX exporter (generates the precise GPX XML requested)
+        function downloadGPX() {
+            const xmlContent = `<?xml version="1.1" creator="Trailforks.com" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<metadata><name>La Bruna Trailforks Trail</name><link href="https://www.trailforks.com/"><text>Trailforks</text></link></metadata>
+<trk><name>La Bruna</name><trkseg>
+${gpxPoints.map(p => `  <trkpt lat="${p[0]}" lon="${p[1]}"><ele>${p[2]}</ele></trkpt>`).join('\n')}
+</trkseg></trk></gpx>`;
+
+            const blob = new Blob([xmlContent], { type: 'application/gpx+xml' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'la_bruna_trail_rocchetta.gpx';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Mobile drawer navigation script
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        // Guided shuttle booking form action
+        function handleShuttleBooking(event) {
+            event.preventDefault();
+            document.getElementById('shuttle-booking-form').classList.add('hidden');
+            document.getElementById('shuttle-feedback').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
